@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Money Counter</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    padding: 30px;
+  }
+  .card {
+    background: #eeeeee;
+    padding: 30px 40px;
+    border-radius: 8px;
+    width: 500px;
+  }
+  h2 {
+    margin-top: 0;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    margin: 18px 0;
+  }
+  .denom {
+    width: 60px;
+    font-weight: bold;
+  }
+  .times {
+    width: 20px;
+    text-align: center;
+  }
+  input[type="number"] {
+    flex: 1;
+    padding: 8px 10px;
+    font-size: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin: 0 10px;
+  }
+  .equals {
+    width: 100px;
+    text-align: right;
+  }
+  .total-row {
+    display: flex;
+    align-items: center;
+    margin-top: 25px;
+    font-weight: bold;
+    font-size: 18px;
+  }
+  .total-label {
+    width: 90px;
+  }
+  .total-value {
+    margin-left: auto;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h2>Money Notes</h2>
+  <p>money counter by kazu sir</p>
+
+  <div class="row">
+    <div class="denom">1000</div>
+    <div class="times">&times;</div>
+    <input type="number" min="0" value="0" class="count" data-value="1000">
+    <div class="equals" data-result>= 0</div>
+  </div>
+
+  <div class="row">
+    <div class="denom">500</div>
+    <div class="times">&times;</div>
+    <input type="number" min="0" value="0" class="count" data-value="500">
+    <div class="equals" data-result>= 0</div>
+  </div>
+
+  
+  <div class="row">
+    <div class="denom">100</div>
+    <div class="times">&times;</div>
+    <input type="number" min="0" value="0" class="count" data-value="100">
+    <div class="equals" data-result>= 0</div>
+  </div>
+
+  <div class="row">
+    <div class="denom">50</div>
+    <div class="times">&times;</div>
+    <input type="number" min="0" value="0" class="count" data-value="50">
+    <div class="equals" data-result>= 0</div>
+  </div>
+
+  <div class="row">
+    <div class="denom">20</div>
+    <div class="times">&times;</div>
+    <input type="number" min="0" value="0" class="count" data-value="20">
+    <div class="equals" data-result>= 0</div>
+  </div>
+
+  <div class="row">
+    <div class="denom">10</div>
+    <div class="times">&times;</div>
+    <input type="number" min="0" value="0" class="count" data-value="10">
+    <div class="equals" data-result>= 0</div>
+  </div>
+
+  <div class="row">
+    <div class="denom">5</div>
+    <div class="times">&times;</div>
+    <input type="number" min="0" value="0" class="count" data-value="5">
+    <div class="equals" data-result>= 0</div>
+  </div>
+
+  <div class="total-row">
+    <div class="total-label">Total</div>
+    <div class="total-value" id="grand-total">= 0</div>
+  </div>
+</div>
+
+<script>
+  const inputs = document.querySelectorAll('.count');
+
+  // Formats a number in Nepali/Indian style (e.g. 1234567 -> 12,34,567)
+  function formatNepali(num) {
+    num = Math.round(num);
+    const isNegative = num < 0;
+    num = Math.abs(num);
+
+    let numStr = num.toString();
+    let lastThree = numStr.substring(numStr.length - 3);
+    let otherDigits = numStr.substring(0, numStr.length - 3);
+
+    if (otherDigits !== '') {
+      lastThree = ',' + lastThree;
+    }
+
+    let formatted = otherDigits.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + lastThree;
+
+    return (isNegative ? '-' : '') + 'Rs ' + formatted;
+  }
+
+  function calculate() {
+    let grandTotal = 0;
+
+    inputs.forEach(input => {
+      const denom = parseFloat(input.getAttribute('data-value'));
+      const count = parseFloat(input.value) || 0;
+      const subtotal = denom * count;
+
+      const resultDiv = input.parentElement.querySelector('[data-result]');
+      resultDiv.textContent = '= ' + formatNepali(subtotal);
+
+      grandTotal += subtotal;
+    });
+
+    document.getElementById('grand-total').textContent = '= ' + formatNepali(grandTotal);
+  }
+
+  inputs.forEach(input => {
+    input.addEventListener('input', calculate);
+  });
+
+  calculate();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Himalayan Java Coffee — Bill</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest:#1f3d2e;
+    --forest-dark:#152a20;
+    --cream:#f7f4ec;
+    --paper:#ffffff;
+    --line:#e4ded0;
+    --ink:#22261f;
+    --muted:#7a7d70;
+    --accent:#a9c9a0;
+  }
+  *{box-sizing:border-box;}
+  html, body{
+    height:auto;
+    overflow-y:auto;
+  }
+  body{
+    margin:0;
+    font-family:'Inter','Segoe UI',system-ui,sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    padding:20px;
+  }
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1.4fr 1fr;
+    gap:22px;
+  }
+  @media (max-width:900px){
+    .wrap{grid-template-columns:1fr;}
+  }
+  header.brand{
+    grid-column:1 / -1;
+    text-align:center;
+    padding:18px 0 16px;
+    background:var(--forest);
+    border-radius:8px;
+    margin-bottom:4px;
+  }
+  header.brand h1{
+    margin:0;
+    font-family:Georgia,'Times New Roman',serif;
+    font-size:2rem;
+    letter-spacing:1px;
+    color:#fff;
+  }
+  header.brand p{
+    margin:4px 0 0;
+    color:var(--accent);
+    font-style:italic;
+    font-size:0.9rem;
+  }
+  .panel{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:18px 20px;
+    box-shadow:0 1px 3px rgba(0,0,0,0.04);
+  }
+  .panel h2{
+    font-size:0.85rem;
+    text-transform:uppercase;
+    letter-spacing:1.2px;
+    color:var(--forest);
+    margin:0 0 12px;
+    font-weight:700;
+  }
+
+  /* Quick jump nav */
+  .quicknav{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-bottom:14px;
+    padding-bottom:14px;
+    border-bottom:1px solid var(--line);
+  }
+  .quicknav button{
+    border:none;
+    color:#fff;
+    font-family:inherit;
+    font-size:0.72rem;
+    font-weight:600;
+    padding:5px 10px;
+    border-radius:20px;
+    cursor:pointer;
+    opacity:0.9;
+    white-space:nowrap;
+  }
+  .quicknav button:hover{opacity:1;}
+
+  #menuSearch{
+    width:100%;
+    padding:10px 12px;
+    margin-bottom:16px;
+    border:1px solid var(--line);
+    border-radius:6px;
+    font-family:inherit;
+    font-size:0.9rem;
+  }
+
+  .category{
+    margin-bottom:18px;
+    padding:12px 14px;
+    border-radius:8px;
+    border-left:5px solid var(--cat-color, var(--forest));
+    background:color-mix(in srgb, var(--cat-color, var(--forest)) 6%, white);
+    scroll-margin-top:16px;
+  }
+  .category h3{
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.8px;
+    font-weight:800;
+    color:var(--cat-color, var(--forest));
+    margin:0 0 8px;
+  }
+  .item-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:7px 8px;
+    border-radius:6px;
+    gap:10px;
+    transition:background 0.12s;
+  }
+  .item-row:hover{background:rgba(0,0,0,0.04);}
+  .item-row .name{flex:1; font-size:0.9rem;}
+  .item-row .price{color:var(--muted); font-size:0.85rem; width:66px; text-align:right; font-variant-numeric:tabular-nums;}
+  .item-row button{
+    background:var(--cat-color, var(--forest));
+    color:#fff;
+    border:none;
+    border-radius:6px;
+    width:26px;height:26px;
+    font-size:1rem;
+    cursor:pointer;
+    line-height:1;
+    flex-shrink:0;
+  }
+  .item-row button:hover{filter:brightness(0.88);}
+
+  .custom-add{
+    display:flex;
+    gap:8px;
+    margin-top:6px;
+    padding-top:14px;
+    border-top:1px solid var(--line);
+  }
+  .custom-add input{
+    padding:8px 10px;
+    border:1px solid var(--line);
+    border-radius:6px;
+    font-family:inherit;
+    font-size:0.88rem;
+  }
+  .custom-add input[type="text"]{flex:1;}
+  .custom-add input[type="number"]{width:100px;}
+  .custom-add button{
+    background:var(--forest);
+    color:#fff;
+    border:none;
+    border-radius:6px;
+    padding:8px 14px;
+    cursor:pointer;
+    font-weight:600;
+    font-size:0.85rem;
+  }
+  .custom-add button:hover{background:var(--forest-dark);}
+
+  .discount-box{
+    margin-top:4px;
+    padding-top:12px;
+    border-top:1px solid var(--line);
+  }
+  .discount-box label{
+    display:block;
+    font-size:0.75rem;
+    text-transform:uppercase;
+    letter-spacing:0.6px;
+    font-weight:700;
+    color:var(--forest);
+    margin-bottom:6px;
+  }
+  .discount-box select{
+    width:100%;
+    padding:9px 10px;
+    border:1px solid var(--line);
+    border-radius:6px;
+    font-family:inherit;
+    font-size:0.85rem;
+    background:#fff;
+    color:var(--ink);
+  }
+  .discount-box input#customDiscountPct{
+    width:100%;
+    padding:9px 10px;
+    border:1px solid var(--line);
+    border-radius:6px;
+    font-family:inherit;
+    font-size:0.85rem;
+  }
+  #discountRow span:last-child{color:#b33; font-weight:600;}
+  #subtotalRow span:last-child{color:var(--muted);}
+
+  /* Bill panel — no sticky positioning, no internal scroll trap.
+     The whole page scrolls normally so the mouse wheel never gets "stuck". */
+  #billItems{margin-bottom:12px;}
+  .bill-line{
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+    padding:9px 4px;
+    border-bottom:1px solid var(--line);
+  }
+  .bill-line .b-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .bill-line .b-name{flex:1; font-size:0.9rem;}
+  .bill-line .b-qty{
+    width:46px;
+    padding:5px;
+    text-align:center;
+    border:1px solid var(--line);
+    border-radius:5px;
+    font-family:inherit;
+  }
+  .bill-line .b-rate{width:58px; text-align:right; color:var(--muted); font-size:0.82rem;}
+  .bill-line .b-total{width:75px; text-align:right; font-size:0.9rem; font-weight:600;}
+  .bill-line .b-sub{
+    display:flex;
+    justify-content:flex-end;
+    gap:6px;
+    font-size:0.76rem;
+    color:var(--muted);
+    padding-right:32px;
+  }
+  .bill-line .b-sub .b-net{font-variant-numeric:tabular-nums;}
+  .bill-line .remove{
+    background:none;
+    border:none;
+    color:#b33;
+    font-size:1.1rem;
+    cursor:pointer;
+    padding:0 4px;
+  }
+  .empty-note{color:var(--muted); font-style:italic; font-size:0.9rem; padding:8px 0;}
+
+  .totals{
+    margin-top:10px;
+    border-top:2px solid var(--forest);
+    padding-top:12px;
+  }
+  .totals .row{
+    display:flex;
+    justify-content:space-between;
+    padding:4px 0;
+    font-size:0.92rem;
+  }
+  .totals .row.grand{
+    font-size:1.3rem;
+    font-weight:800;
+    color:var(--forest);
+    border-top:1px solid var(--line);
+    margin-top:6px;
+    padding-top:10px;
+  }
+  .vat-note{
+    font-size:0.76rem;
+    color:var(--muted);
+    margin-top:6px;
+    line-height:1.4;
+  }
+
+  .cash-box{
+    margin-top:14px;
+    padding-top:14px;
+    border-top:1px solid var(--line);
+  }
+  .cash-box label{
+    display:block;
+    font-size:0.75rem;
+    text-transform:uppercase;
+    letter-spacing:0.6px;
+    font-weight:700;
+    color:var(--forest);
+    margin-bottom:6px;
+  }
+  .cash-box input{
+    width:100%;
+    padding:10px 12px;
+    border:1px solid var(--line);
+    border-radius:6px;
+    font-family:inherit;
+    font-size:1rem;
+    font-weight:600;
+  }
+  #changeResult{margin-top:10px;}
+  .change-due{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    padding:10px 12px;
+    border-radius:6px;
+    background:color-mix(in srgb, var(--forest) 8%, white);
+    margin-bottom:8px;
+  }
+  .change-due .label{font-size:0.85rem; color:var(--forest); font-weight:700;}
+  .change-due .value{font-size:1.25rem; font-weight:800; color:var(--forest);}
+  .change-due.short{background:#fdecec;}
+  .change-due.short .label, .change-due.short .value{color:#b33;}
+
+  .actions{
+    margin-top:16px;
+    display:flex;
+    gap:10px;
+  }
+  .actions button{
+    flex:1;
+    padding:11px;
+    border:none;
+    border-radius:6px;
+    font-family:inherit;
+    font-weight:700;
+    font-size:0.9rem;
+    cursor:pointer;
+  }
+  #clearBtn{background:#fff; color:#b33; border:1px solid #b33;}
+  #clearBtn:hover{background:#fdf0f0;}
+  #printBtn{background:var(--forest); color:#fff;}
+  #printBtn:hover{background:var(--forest-dark);}
+
+  .print-only{display:none;}
+
+  @media print{
+    .menu-panel, .actions, .custom-add, .discount-box select, .discount-box label, .cash-box{display:none !important;}
+    html, body{height:auto; overflow:visible;}
+    body{background:#fff; padding:0; font-size:10px;}
+    .wrap{grid-template-columns:1fr; max-width:300px; gap:6px;}
+    header.brand{display:none;}
+    .panel{border:none; padding:0; box-shadow:none; border-radius:0;}
+    .print-only{display:block;}
+    .print-header{text-align:center; margin-bottom:6px;}
+    .print-store-name{font-family:Georgia,'Times New Roman',serif; font-size:15px; font-weight:700; color:#000;}
+    .print-store-line{font-size:9px; color:#333; line-height:1.4;}
+    .print-discount-banner{
+      text-align:center;
+      font-size:10px;
+      font-weight:800;
+      text-transform:uppercase;
+      letter-spacing:0.4px;
+      border:1px solid #000;
+      padding:3px 4px;
+      margin:6px 0;
+    }
+    .panel h2{font-size:9px; margin-bottom:6px;}
+    .bill-line{padding:4px 0;}
+    .bill-line .b-name, .bill-line .b-total, .bill-line .b-rate{font-size:9.5px;}
+    .bill-line .b-qty{width:32px; padding:2px; font-size:9.5px;}
+    .bill-line .b-sub{font-size:8px; padding-right:0;}
+    .totals .row{font-size:9.5px; padding:2px 0;}
+    .totals .row.grand{font-size:12px; padding-top:5px;}
+    .vat-note{font-size:7.5px;}
+    #subtotalRow, #discountRow{display:flex !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="brand">
+    <h1>Himalayan Java Coffee</h1>
+    <p>Serving Nepali Coffee since 1999 — Manual Billing Sheet</p>
+  </header>
+
+  <div class="panel menu-panel">
+    <h2>Menu — tap + to add an item</h2>
+    <input type="text" id="menuSearch" placeholder="Search menu…" oninput="filterMenu(this.value)">
+    <div class="quicknav" id="quickNav"></div>
+    <div id="menuList"></div>
+
+    <div class="custom-add">
+      <input type="text" id="customName" placeholder="Custom item name">
+      <input type="number" id="customPrice" placeholder="Price (Rs.)" min="0">
+      <button onclick="addCustomItem()">Add</button>
+    </div>
+  </div>
+
+  <div class="panel bill-panel">
+    <div class="print-only print-header">
+      <div class="print-store-name">Himalayan Java Coffee</div>
+      <div class="print-store-line">A franchise of Jazz Hospitality Pvt. Ltd.</div>
+      <div class="print-store-line">VAT No: 623644410</div>
+    </div>
+    <div class="print-only print-discount-banner" id="printDiscountBanner"></div>
+
+    <h2>Current Bill</h2>
+    <div id="billItems"></div>
+    <div class="empty-note" id="emptyNote">No items added yet.</div>
+
+    <div class="discount-box">
+      <label for="discountType">Customer discount</label>
+      <select id="discountType" onchange="toggleCustomDiscount(); renderBill()">
+        <option value="none">No discount</option>
+        <option value="enterprise">Ncell Enterprise — Buy 1 Get 1 Free, 3rd same drink 30% off</option>
+        <option value="other">Ncell Customer — 10% off food &amp; drinks</option>
+        <option value="youth">Ncell Youth — 20% off food &amp; drinks</option>
+        <option value="tourist">Ncell Tourist — 10% off food &amp; drinks</option>
+        <option value="custom">Custom % discount</option>
+      </select>
+      <input type="number" id="customDiscountPct" min="0" max="100" step="0.1" placeholder="Enter discount %" oninput="renderBill()" style="display:none; margin-top:8px;">
+    </div>
+
+    <div class="totals">
+      <div class="row" id="subtotalRow" style="display:none;"><span>Subtotal (before discount)</span><span id="subtotalAmount">Rs. 0.00</span></div>
+      <div class="row" id="discountRow" style="display:none;"><span id="discountLabel">Discount</span><span id="discountAmount">− Rs. 0.00</span></div>
+      <div class="row"><span>Amount (excl. VAT)</span><span id="netAmount">Rs. 0.00</span></div>
+      <div class="row"><span>VAT (13%)</span><span id="vatAmount">Rs. 0.00</span></div>
+      <div class="row grand"><span>Total (incl. VAT)</span><span id="grandTotal">Rs. 0.00</span></div>
+      <div class="vat-note">Menu prices already include 13% VAT. Discounts are applied to the listed price first, then the net amount and VAT are calculated by working backward from the discounted total.</div>
+    </div>
+
+    <div class="cash-box">
+      <label>Cash received (Rs.)</label>
+      <input type="number" id="cashReceived" min="0" step="1" placeholder="e.g. 2000" oninput="updateChange()">
+      <div id="changeResult"></div>
+    </div>
+
+    <div class="actions">
+      <button id="clearBtn" onclick="clearBill()">Clear Bill</button>
+      <button id="printBtn" onclick="window.print()">Print Bill</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const VAT_RATE = 0.13;
+
+const menu = {
+  "Drip Coffee": [
+    {name:"Drip Coffee (House Blend / Single Origin)", price:520}
+  ],
+  "Espresso Based": [
+    {name:"Espresso", price:190},
+    {name:"Double Espresso", price:280},
+    {name:"Macchiato", price:260},
+    {name:"Affogato", price:320},
+    {name:"Americano", price:270},
+    {name:"Flat White", price:350},
+    {name:"Cafe Latte", price:330},
+    {name:"Cappuccino", price:310},
+    {name:"Cortado", price:330},
+    {name:"Mocha", price:450}
+  ],
+  "Blended / Iced": [
+    {name:"Iced Americano", price:325},
+    {name:"Iced Latte / Cappuccino", price:420},
+    {name:"Iced Mocha", price:520},
+    {name:"Iced Cortado", price:350},
+    {name:"Blended Caramel Macchiato", price:560},
+    {name:"Blended Java's Browniccino", price:580}
+  ],
+  "Our Favorites": [
+    {name:"Java's Chips Frappe", price:620},
+    {name:"Espresso on the Rocks", price:250},
+    {name:"Virgin Mojito", price:385},
+    {name:"Blended Matcha Tea", price:580},
+    {name:"Watermelon Lemonade Breeze", price:350},
+    {name:"Spanish Iced Latte", price:560}
+  ],
+  "Coffee Alternatives": [
+    {name:"Oreo Cookie Shake", price:530},
+    {name:"Blended Mint Lemonade", price:360},
+    {name:"Seasonal Smoothie", price:530},
+    {name:"Fresh Seasonal Juice", price:420},
+    {name:"Ice Cream Shake", price:450},
+    {name:"Java's Hot Chocolate", price:420},
+    {name:"Iced Peach / Lemon Tea", price:330},
+    {name:"Nepali Tea", price:200},
+    {name:"Hot Lemon with Honey", price:230},
+    {name:"Matcha Latte", price:380}
+  ],
+  "Specialty Drinks": [
+    {name:"Coconut Cloud Matcha", price:490},
+    {name:"Strawberry Iced Matcha Latte", price:550},
+    {name:"Golden Hour", price:450},
+    {name:"Blended Double Fun Vanilla Mocha", price:580},
+    {name:"Iced Matcha Latte", price:400}
+  ],
+  "Brewed Coffee": [
+    {name:"French Press — Washed/Submerged Wash", price:450},
+    {name:"French Press — Anaerobic/Natural", price:550},
+    {name:"Pour Over — Washed/Submerged Wash", price:450},
+    {name:"Pour Over — Anaerobic/Natural", price:550},
+    {name:"Aeropress — Washed/Submerged Wash", price:450},
+    {name:"Aeropress — Anaerobic/Natural", price:550},
+    {name:"Cold Brew", price:500}
+  ],
+  "Exclusive Reserve Teas (Teapot)": [
+    {name:"Silver Yeti (White Tea)", price:500},
+    {name:"Gaba Oolong (Oolong Tea)", price:500},
+    {name:"Farmers Green (Green Tea)", price:500},
+    {name:"Everest Black (Black Tea)", price:500}
+  ],
+  "Wellness TeaBags (Cup)": [
+    {name:"Awake (Black Tea Blend)", price:180},
+    {name:"Boost (Spearmint Tea Blend)", price:180},
+    {name:"Calm (Chamomile Blend)", price:180}
+  ],
+  "Bakery": [
+    {name:"Chocolate Brownie", price:260},
+    {name:"Walnut Brownie", price:375},
+    {name:"Carrot Cake with Cream Cheese", price:470},
+    {name:"Classic Cheesecake", price:450},
+    {name:"Non-Baked Blueberry Cheesecake", price:480},
+    {name:"Red Velvet with Cream", price:300},
+    {name:"Plain Croissant", price:240},
+    {name:"Almond Croissant", price:450},
+    {name:"Biscotti", price:65},
+    {name:"Chewy Choco Chips Cookie", price:120},
+    {name:"Oatmeal Cookie", price:120},
+    {name:"Peanut Butter Cookie", price:120},
+    {name:"Shortbread", price:120}
+  ],
+  "Pizza (12 inch)": [
+    {name:"Smoked Chicken Pizza", price:990},
+    {name:"Pepperoni Pizza", price:1155},
+    {name:"Hawaiian Pizza", price:1090},
+    {name:"Margherita Pizza", price:775},
+    {name:"Funghi Pizza", price:890},
+    {name:"La Marinara Pizza", price:650},
+    {name:"Vegetariana Pizza", price:890},
+    {name:"BBQ Chicken Pizza", price:990},
+    {name:"Double Cheese Pizza", price:985}
+  ],
+  "Pizza Add Ons": [
+    {name:"Pizza Add On — Smoked Chicken", price:200},
+    {name:"Pizza Add On — Mushroom", price:180},
+    {name:"Pizza Add On — Mozzarella", price:180},
+    {name:"Pizza Add On — Black Olives", price:150},
+    {name:"Pizza Add On — Pineapple", price:180},
+    {name:"Pizza Add On — Pepperoni", price:200}
+  ],
+  "Add Ons": [
+    {name:"Extra Shot of Espresso", price:120},
+    {name:"Scoop of Ice Cream", price:130},
+    {name:"Additional Whipped Cream", price:120},
+    {name:"Additional Flavors", price:120},
+    {name:"Dairy Free — Soy Milk", price:120},
+    {name:"Dairy Free — Oat Milk", price:170},
+    {name:"Dairy Free — Almond Milk", price:170}
+  ],
+  "Merchandise (Coffee Beans)": [
+    {name:"Espresso Roast", price:2200},
+    {name:"Thamel Roast", price:1280},
+    {name:"Everest Roast", price:1280},
+    {name:"Medium Roast", price:2200}
+  ],
+  "Healthy Bites": [
+    {name:"Yoghurt Layer Pot", price:490}
+  ],
+  "Smoothie Bowl": [
+    {name:"Smoothie Bowl — Yoghurt Based", price:550},
+    {name:"Smoothie Bowl — Plant Based", price:550}
+  ],
+  "Salad": [
+    {name:"Watermelon and Feta", price:340},
+    {name:"Organic Garden Green (Veg)", price:545},
+    {name:"Fruit Salad", price:405},
+    {name:"Loaded Nachos (Veg)", price:650}
+  ],
+  "Water": [
+    {name:"Rasuwa 500ml", price:55},
+    {name:"Rasuwa 1000ml", price:75}
+  ]
+};
+
+let bill = []; // {name, price, qty}
+let currentTotal = 0;
+
+const categoryColors = {
+  "Drip Coffee": "#8B5E34",
+  "Espresso Based": "#C1440E",
+  "Blended / Iced": "#2E86AB",
+  "Our Favorites": "#3F7D4F",
+  "Coffee Alternatives": "#A63A50",
+  "Specialty Drinks": "#D4A017",
+  "Brewed Coffee": "#6B4A32",
+  "Exclusive Reserve Teas (Teapot)": "#5E8C6A",
+  "Wellness TeaBags (Cup)": "#3E9C93",
+  "Bakery": "#C97064",
+  "Pizza (12 inch)": "#B33951",
+  "Pizza Add Ons": "#DB9A3C",
+  "Add Ons": "#5C6B73",
+  "Merchandise (Coffee Beans)": "#4A3728",
+  "Healthy Bites": "#7FA65D",
+  "Smoothie Bowl": "#E07A5F",
+  "Salad": "#588157",
+  "Water": "#3A7CA5"
+};
+function colorFor(cat){ return categoryColors[cat] || "#1f3d2e"; }
+
+function renderMenu(){
+  const container = document.getElementById('menuList');
+  const nav = document.getElementById('quickNav');
+  container.innerHTML = '';
+  nav.innerHTML = '';
+  Object.keys(menu).forEach((cat, i)=>{
+    const color = colorFor(cat);
+    const sectionId = 'cat-' + i;
+
+    const navBtn = document.createElement('button');
+    navBtn.textContent = cat;
+    navBtn.style.background = color;
+    navBtn.onclick = ()=> document.getElementById(sectionId).scrollIntoView({behavior:'smooth', block:'start'});
+    nav.appendChild(navBtn);
+
+    const catDiv = document.createElement('div');
+    catDiv.className = 'category';
+    catDiv.id = sectionId;
+    catDiv.dataset.cat = cat;
+    catDiv.style.setProperty('--cat-color', color);
+    const h3 = document.createElement('h3');
+    h3.textContent = cat;
+    catDiv.appendChild(h3);
+    menu[cat].forEach(item=>{
+      const row = document.createElement('div');
+      row.className = 'item-row';
+      row.dataset.name = item.name.toLowerCase();
+      row.innerHTML = `
+        <span class="name">${item.name}</span>
+        <span class="price">Rs.${item.price}</span>
+        <button onclick='addItem(${JSON.stringify(item.name)}, ${item.price})'>+</button>
+      `;
+      catDiv.appendChild(row);
+    });
+    container.appendChild(catDiv);
+  });
+}
+
+function filterMenu(query){
+  query = query.trim().toLowerCase();
+  document.querySelectorAll('#menuList .category').forEach(catDiv=>{
+    let anyVisible = false;
+    catDiv.querySelectorAll('.item-row').forEach(row=>{
+      const match = !query || row.dataset.name.includes(query);
+      row.style.display = match ? '' : 'none';
+      if(match) anyVisible = true;
+    });
+    catDiv.style.display = anyVisible ? '' : 'none';
+  });
+}
+
+function addItem(name, price){
+  const existing = bill.find(b=>b.name===name && b.price===price);
+  if(existing){
+    existing.qty += 1;
+  } else {
+    bill.push({name, price, qty:1});
+  }
+  renderBill();
+}
+
+function addCustomItem(){
+  const nameInput = document.getElementById('customName');
+  const priceInput = document.getElementById('customPrice');
+  const name = nameInput.value.trim();
+  const price = parseFloat(priceInput.value);
+  if(!name || isNaN(price) || price <= 0){
+    alert('Please enter a valid item name and price.');
+    return;
+  }
+  addItem(name, price);
+  nameInput.value = '';
+  priceInput.value = '';
+}
+
+function updateQty(index, qty){
+  qty = parseInt(qty);
+  if(isNaN(qty) || qty < 1){
+    bill.splice(index,1);
+  } else {
+    bill[index].qty = qty;
+  }
+  renderBill();
+}
+
+function removeItem(index){
+  bill.splice(index,1);
+  renderBill();
+}
+
+function clearBill(){
+  if(bill.length && !confirm('Clear the entire bill?')) return;
+  bill = [];
+  document.getElementById('discountType').value = 'none';
+  document.getElementById('customDiscountPct').value = '';
+  document.getElementById('cashReceived').value = '';
+  toggleCustomDiscount();
+  renderBill();
+}
+
+function toggleCustomDiscount(){
+  const discountType = document.getElementById('discountType').value;
+  const customInput = document.getElementById('customDiscountPct');
+  customInput.style.display = (discountType === 'custom') ? 'block' : 'none';
+}
+
+function renderBill(){
+  const container = document.getElementById('billItems');
+  const emptyNote = document.getElementById('emptyNote');
+  container.innerHTML = '';
+
+  if(bill.length === 0){
+    emptyNote.style.display = 'block';
+  } else {
+    emptyNote.style.display = 'none';
+    bill.forEach((item, idx)=>{
+      const line = document.createElement('div');
+      line.className = 'bill-line';
+      const lineTotal = item.price * item.qty;
+      const lineNet = lineTotal / (1 + VAT_RATE);
+      line.innerHTML = `
+        <div class="b-row">
+          <span class="b-name">${item.name}</span>
+          <input type="number" min="1" class="b-qty" value="${item.qty}" onchange="updateQty(${idx}, this.value)">
+          <span class="b-rate">Rs.${item.price}</span>
+          <span class="b-total">Rs.${lineTotal.toFixed(2)}</span>
+          <button class="remove" onclick="removeItem(${idx})" title="Remove">✕</button>
+        </div>
+        <div class="b-sub"><span>excl. VAT:</span><span class="b-net">Rs.${lineNet.toFixed(2)}</span></div>
+      `;
+      container.appendChild(line);
+    });
+  }
+
+  const subtotal = bill.reduce((sum,i)=> sum + i.price*i.qty, 0);
+
+  const discountType = document.getElementById('discountType').value;
+  let discountAmount = 0;
+  let discountLabelText = 'Discount';
+
+  if(discountType === 'enterprise'){
+    // Same-drink bundle: 1st full price, 2nd free (BOGO), 3rd at 30% off — pattern repeats every 3 units
+    bill.forEach(item=>{
+      const groups = Math.floor(item.qty / 3);
+      const remainder = item.qty % 3;
+      discountAmount += groups * (item.price * 1 + item.price * 0.30); // 2nd free + 3rd at 30% off
+      if(remainder === 2){
+        discountAmount += item.price * 1; // 1st full, 2nd free — no 3rd drink to apply the 30% to
+      }
+    });
+    discountLabelText = 'Ncell Enterprise — Buy 1 Get 1 Free + 3rd at 30% off (same drink)';
+  } else if(discountType === 'other'){
+    discountAmount = subtotal * 0.10;
+    discountLabelText = 'Ncell Customer — 10% off';
+  } else if(discountType === 'youth'){
+    discountAmount = subtotal * 0.20;
+    discountLabelText = 'Ncell Youth — 20% off';
+  } else if(discountType === 'tourist'){
+    discountAmount = subtotal * 0.10;
+    discountLabelText = 'Ncell Tourist — 10% off';
+  } else if(discountType === 'custom'){
+    const pct = parseFloat(document.getElementById('customDiscountPct').value);
+    const safePct = (!isNaN(pct) && pct > 0) ? Math.min(pct, 100) : 0;
+    discountAmount = subtotal * (safePct / 100);
+    discountLabelText = 'Custom discount — ' + safePct + '% off';
+  }
+
+  const grandTotal = subtotal - discountAmount;
+  const netAmount = grandTotal / (1 + VAT_RATE);
+  const vatAmount = grandTotal - netAmount;
+
+  const subtotalRow = document.getElementById('subtotalRow');
+  const discountRow = document.getElementById('discountRow');
+  const printBanner = document.getElementById('printDiscountBanner');
+
+  if(discountType !== 'none' && bill.length > 0){
+    subtotalRow.style.display = 'flex';
+    discountRow.style.display = 'flex';
+    document.getElementById('subtotalAmount').textContent = 'Rs. ' + subtotal.toFixed(2);
+    document.getElementById('discountLabel').textContent = discountLabelText;
+    document.getElementById('discountAmount').textContent = '− Rs. ' + discountAmount.toFixed(2);
+    printBanner.textContent = 'Discount Applied: ' + discountLabelText;
+    printBanner.style.display = 'block';
+  } else {
+    subtotalRow.style.display = 'none';
+    discountRow.style.display = 'none';
+    printBanner.textContent = '';
+    printBanner.style.display = 'none';
+  }
+
+  document.getElementById('netAmount').textContent = 'Rs. ' + netAmount.toFixed(2);
+  document.getElementById('vatAmount').textContent = 'Rs. ' + vatAmount.toFixed(2);
+  document.getElementById('grandTotal').textContent = 'Rs. ' + grandTotal.toFixed(2);
+
+  currentTotal = grandTotal;
+  updateChange();
+}
+
+function updateChange(){
+  const cashInput = document.getElementById('cashReceived');
+  const resultDiv = document.getElementById('changeResult');
+
+  if(cashInput.value.trim() === '' || bill.length === 0){
+    resultDiv.innerHTML = '';
+    return;
+  }
+
+  const cash = parseFloat(cashInput.value);
+  if(isNaN(cash)){
+    resultDiv.innerHTML = '';
+    return;
+  }
+
+  const rawChange = cash - currentTotal;
+
+  if(rawChange < 0){
+    resultDiv.innerHTML = `
+      <div class="change-due short">
+        <span class="label">Amount short</span>
+        <span class="value">Rs. ${Math.abs(rawChange).toFixed(2)}</span>
+      </div>`;
+    return;
+  }
+
+  resultDiv.innerHTML = `
+    <div class="change-due">
+      <span class="label">Change due</span>
+      <span class="value">Rs. ${rawChange.toFixed(2)}</span>
+    </div>`;
+}
+
+renderMenu();
+renderBill();
+</script>
+
+</body>
+</html>
